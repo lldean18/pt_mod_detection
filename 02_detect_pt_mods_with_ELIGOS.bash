@@ -4,7 +4,14 @@
 
 # script to detect pt modifications with the ELIGOS tool
 
-
+#SBATCH --job-name=eligos
+#SBATCH --partition=defq
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=30g
+#SBATCH --time=48:00:00
+#SBATCH --output=/gpfs01/home/mbzlld/code_and_scripts/slurm_out_scripts/slurm-%x-%j.out
 
 ##  # install software
 module load singularity/3.8.5
@@ -18,15 +25,12 @@ mkdir -p $OUTDIR
 cd $OUTDIR
 
 REFERENCE=~/data/bryant/photorhabdus_assembly/polypolish/323630L_Photorhabduskhanii_polished.fna
-REGIONS=.bed
+REGIONS=~/data/bryant/photorhabdus_assembly/polypolish/annotation/323630L_Photorhabduskhanii_polished.bed
 TEST=barcode15
 CONTROL=barcode03
 
-# Run ELIGOS
-singularity exec /gpfs01/home/mbzlld/software_bin/singularity/eligos2.sif eligos2 -h
-
 ## Index reference sequence
-samtools faidx yeast.S288C.genome.fa.gz
+samtools faidx $REFERENCE
 
 # Run ELIGOS to compare between samples
 singularity exec /gpfs01/home/mbzlld/software_bin/singularity/eligos2.sif eligos2 pair_diff_mod \
