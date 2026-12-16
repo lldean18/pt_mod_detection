@@ -33,21 +33,21 @@ READS=~/data/bryant/Maria_1/basecalls/demultiplexed/bam_pass/${SAMPLE}/FBG32073_
 minimap2 \
     -ax map-ont \
     -t $SLURM_CPUS_PER_TASK \
-    $ASSEMBLY $READS > ${SAMPLE}_map_$(basename ${ASSEMBLY%.*}).sam 
+    $REFERENCE $READS > ${SAMPLE}_map_$(basename ${REFERENCE%.*}).sam 
 
 # sort the sam file and convert to bam format
 samtools sort \
     --threads $SLURM_CPUS_PER_TASK \
     --output-fmt BAM \
-    -o ${SAMPLE}_map_$(basename ${ASSEMBLY%.*}).bam ${SAMPLE}_map_$(basename ${ASSEMBLY%.*}).sam
+    -o ${SAMPLE}_map_$(basename ${REFERENCE%.*}).bam ${SAMPLE}_map_$(basename ${REFERENCE%.*}).sam
 
 # index the bam
 samtools index \
 --threads $SLURM_CPUS_PER_TASK \
-${SAMPLE}_map_$(basename ${ASSEMBLY%.*}).bam
+${SAMPLE}_map_$(basename ${REFERENCE%.*}).bam
 
 # remove sam file
-rm ${SAMPLE}_map_$(basename ${ASSEMBLY%.*}).sam
+rm ${SAMPLE}_map_$(basename ${REFERENCE%.*}).sam
 
 conda deactivate
 
