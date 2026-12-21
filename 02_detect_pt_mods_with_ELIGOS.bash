@@ -48,7 +48,7 @@ CONTROL=barcode03
 
 # Extract potential base A modified using eligos2 filter and filter out homopolymer sequence
 singularity exec /gpfs01/home/mbzlld/software_bin/singularity/eligos2.sif eligos2 filter \
-    -i *_baseExt0.txt \
+    -i $(basename ${REFERENCE%.*})/${TEST}_map_$(basename ${REFERENCE%.*})_vs_${CONTROL}_map_$(basename ${REFERENCE%.*})_on_$(basename ${REFERENCE%.*})_baseExt0.txt \
     --homopolymer \
     --esb 0 \
     --oddR 1.2 \
