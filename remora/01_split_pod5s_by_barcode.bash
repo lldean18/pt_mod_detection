@@ -29,6 +29,6 @@ for file in ~/data/bryant/Maria_1/basecalls/demultiplexed/bam_pass/barcode*/*_0.
       --recursive \
       --ids "read_ids/$name.txt" \
       --output "pod5_by_barcode/$name.pod5" \
-    /gpfs01/home/mbzlld/data/bryant/Maria_1/no_sample_id/20260910_1040_MN49575_FBG32073_6f260b95/pod5 \
+    /gpfs01/home/mbzlld/data/bryant/Maria_1/no_sample_id/20260910_1040_MN49575_FBG32073_6f260b95/pod5
     conda deactivate
 done
